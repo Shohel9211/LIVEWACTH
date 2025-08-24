@@ -3,12 +3,138 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Time setup</title>
+    <title>Animated Digital Watch</title>
+    <style>
+      /* Reset */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+        color: #f8f9fb;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        /* Animated gradient background */
+        background: linear-gradient(115deg, #0f172a, #1e3a8a, #7c3aed, #0ea5e9);
+        background-size: 300% 300%;
+        animation: gradientShift 14s ease-in-out infinite;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .wrap {
+        width: min(92vw, 600px);
+        text-align: center;
+        padding: 28px 22px 24px;
+        border-radius: 20px;
+        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .label {
+        letter-spacing: 0.2em;
+        font-size: 0.8rem;
+        opacity: 0.85;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+      }
+
+      #time {
+        font-size: clamp(36px, 10vw, 84px);
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+
+      #ampm {
+        font-size: clamp(14px, 3vw, 20px);
+        vertical-align: super;
+        margin-left: 6px;
+        opacity: 0.9;
+      }
+
+      #date {
+        margin-top: 10px;
+        font-size: clamp(14px, 3.5vw, 22px);
+        opacity: 0.95;
+      }
+
+      /* Subtle tick animation every second */
+      .tick {
+        animation: tick 240ms ease-out;
+      }
+      @keyframes tick {
+        0% {
+          transform: scale(0.995);
+          filter: brightness(0.95);
+        }
+        100% {
+          transform: scale(1);
+          filter: brightness(1);
+        }
+      }
+
+      /* Decorative animated lines */
+      .lines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: radial-gradient(
+            ellipse at 20% 10%,
+            rgba(255, 255, 255, 0.06),
+            transparent 40%
+          ),
+          radial-gradient(
+            ellipse at 80% 90%,
+            rgba(255, 255, 255, 0.05),
+            transparent 40%
+          ),
+          repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.04) 0 1px,
+            transparent 1px 3px
+          );
+        mix-blend-mode: soft-light;
+        animation: floaty 12s ease-in-out infinite alternate;
+      }
+      @keyframes floaty {
+        from {
+          transform: translateY(-8px);
+        }
+        to {
+          transform: translateY(8px);
+        }
+      }
+    </style>
   </head>
   <body>
-    <h1 id="taime"></h1>
+    <div class="lines"></div>
+    <div class="wrap">
+      <div class="label">Digital Watch</div>
+      <div id="time" aria-live="polite">--:--:-- <span id="ampm"></span></div>
+      <div id="date">Loading…</div>
+    </div>
 
-    <h2 id="date"></h2>
     <script src="java.js"></script>
   </body>
 </html>
